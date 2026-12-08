@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="AgriSathi leaf logo">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a9df6b"/><stop offset="1" stop-color="#25814d"/></linearGradient></defs>
+  <circle cx="60" cy="60" r="54" fill="#eff9e9"/><path d="M94 27C58 30 31 48 29 83c30 8 56-15 65-56Z" fill="url(#g)"/><path d="M37 79c16-17 31-29 49-41M57 60c-2-10-1-17 2-24M59 60c9 0 16 3 21 8" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="4"/>
+</svg>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#176b41"><title>AgriSathi AI | Smart Agriculture</title>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard"><img src="/assets/logo.svg" alt=""><span>AgriSathi <b>AI</b><small>SMART AGRICULTURE</small></span></a>
+      <nav>
+        <a class="nav-link active" href="#dashboard" data-section="dashboard"><span>⌂</span><i data-i18n="nav_dashboard">Dashboard</i></a>
+        <a class="nav-link" href="#scanner" data-section="scanner"><span>⌕</span><i data-i18n="nav_scanner">Crop Scanner</i></a>
+        <a class="nav-link" href="#advisor" data-section="advisor"><span>✦</span><i data-i18n="nav_advisor">Care Advisor</i></a>
+        <a class="nav-link" href="#history" data-section="history"><span>◷</span><i data-i18n="nav_history">Scan History</i></a>
+      </nav>
+      <div class="sidebar-bottom"><div class="offline-dot"></div><span>Offline-ready • v1.0</span></div>
+    </aside>
+    <main>
+      <header class="topbar"><button class="menu" id="menuBtn" aria-label="Toggle menu">☰</button><div><p class="eyebrow">AGRICULTURE INTELLIGENCE</p><h1 id="pageTitle">Dashboard</h1></div><div class="tools"><button class="language" id="languageBtn">বাংলা</button><div class="avatar">AS</div></div></header>
+
+      <section id="dashboard" class="page active-page">
+        <div class="hero"><div><p class="eyebrow light">AGRISATHI FIELD DESK</p><h2 data-i18n="welcome">Good to see you, grower.</h2><p data-i18n="overview">A careful visual check for healthier crops.</p><a href="#scanner" class="primary btn-nav" data-section="scanner" data-i18n="new_scan">New visual scan</a></div><div class="hero-art"><span>☀</span><div class="hill h1"></div><div class="hill h2"></div><div class="sprout">♧</div></div></div>
+        <div class="stats-grid"><article class="stat-card"><span class="stat-icon green">◌</span><div><strong id="totalStat">0</strong><small data-i18n="total">Total scans</small></div></article><article class="stat-card"><span class="stat-icon amber">◷</span><div><strong id="todayStat">0</strong><small data-i18n="today">Today</small></div></article><article class="stat-card"><span class="stat-icon purple">✦</span><div><strong id="demoStat">0</strong><small data-i18n="demos">Demo scans</small></div></article></div>
+        <div class="dashboard-grid"><section class="panel ready"><div class="panel-heading"><div><p class="eyebrow">FIELD CHECK</p><h3>Ready for a visual scan?</h3></div><a href="#scanner" class="text-link btn-nav" data-section="scanner">Open scanner →</a></div><p>Upload a clear close-up of any crop. AgriSathi will explain the visible colour balance and keep uncertainty front and centre.</p><div class="mini-legend"><span><b class="dot green-dot"></b> Green regions</span><span><b class="dot yellow-dot"></b> Yellow regions</span><span><b class="dot brown-dot"></b> Brown regions</span></div></section><section class="panel safety"><div class="shield">✓</div><div><h3>Safety-first guidance</h3><p>No pesticide doses. No invented diagnosis. Get simple next steps and check with a local agricultural expert when needed.</p></div></section></div>
+      </section>
+
+      <section id="scanner" class="page">
+        <div class="section-intro"><p class="eyebrow">UNIVERSAL CROP SCANNER</p><h2 data-i18n="new_scan">New visual scan</h2><p data-i18n="scan_subtitle">Upload any crop image. This offline tool estimates visible colors; it does not diagnose plant diseases.</p></div>
+        <div class="scan-layout"><section class="panel upload-panel"><label for="cropName" data-i18n="crop_name">Crop name (optional)</label><input id="cropName" maxlength="80" data-i18n-placeholder="crop_placeholder" placeholder="e.g., tomato, chilli, unknown"><div class="drop-zone" id="dropZone"><input id="imageInput" type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png" hidden><div id="uploadEmpty"><div class="upload-icon">⇧</div><h3 data-i18n="drop_title">Drop a crop image here</h3><p data-i18n="drop_subtitle">or choose a JPG, JPEG, or PNG · maximum 10 MB</p><button type="button" class="secondary" id="chooseBtn" data-i18n="choose_image">Choose image</button></div><img id="preview" alt="Selected crop preview" hidden><button id="replaceBtn" class="replace" type="button" hidden>↻ Replace image</button></div><p class="form-error" id="formError" role="alert"></p><button class="primary full" id="analyzeBtn" disabled><span data-i18n="analyze">Analyze image</span></button><div class="loading" id="loading"><i></i><span data-i18n="scanning">Scanning visible regions…</span></div></section>
+          <section class="panel result-panel" id="resultPanel"><div class="panel-heading"><div><p class="eyebrow">RESULT</p><h3 data-i18n="analysis">Visual analysis</h3></div><span class="result-badge" id="resultType" hidden></span></div><div class="empty-result" id="emptyResult"><div>⌕</div><p data-i18n="no_result">Your result will appear here</p></div><div id="resultContent" hidden></div></section></div>
+        <section class="demo-section"><div class="section-intro"><p class="eyebrow">LEARNING ONLY</p><h2 data-i18n="demo">Illustrative demo mode</h2><p data-i18n="demo_subtitle">These labelled examples are for learning only — they are not image analysis.</p></div><div id="demoGrid" class="demo-grid"></div></section>
+      </section>
+
+      <section id="advisor" class="page"><div class="section-intro"><p class="eyebrow">SAFE PRACTICES</p><h2 data-i18n="care">Crop-care advisor</h2><p data-i18n="care_subtitle">Safe, general guidance in English and বাংলা.</p></div><div class="advice-banner"><span>✦</span><p id="adviceLead">Good crop care starts with observation, clean tools, balanced water and healthy soil.</p></div><div class="advice-grid" id="adviceGrid"></div><p class="disclaimer" data-i18n="disclaimer"></p></section>
+
+      <section id="history" class="page"><div class="history-title"><div class="section-intro"><p class="eyebrow">LOCAL SQLITE RECORDS</p><h2 data-i18n="history">Scan history</h2></div><div class="history-actions"><a class="secondary" href="/api/history/export" data-i18n="export">Export CSV</a><button class="danger" id="clearHistory" data-i18n="clear">Clear history</button></div></div><div class="panel history-panel"><div class="history-table-wrap"><table><thead><tr><th data-i18n="date">Date</th><th data-i18n="crop">Crop</th><th data-i18n="result">Result</th><th data-i18n="type">Type</th></tr></thead><tbody id="historyBody"></tbody></table></div><div id="emptyHistory" class="empty-history" data-i18n="empty_history">No scans yet. Your visual analyses will be saved here.</div></div></section>
+      <p class="global-disclaimer" data-i18n="disclaimer"></p>
+    </main>
+  </div>
+  <template id="reportTemplate"><div class="report"><div class="report-header"><img src="/assets/logo.svg" alt=""><div><h1>AgriSathi AI</h1><p>Smart Farming. Healthier Crops. Better Tomorrow.</p></div></div><h2>Visual Crop Screening Report</h2><div id="reportContent"></div><p class="report-note">This report is an explainable colour-based visual estimate, not a diagnosis or treatment prescription. Consult a qualified local agricultural expert for confirmation.</p></div></template>
+  <script src="/assets/app.js"></script>
+</body>
+</html>
