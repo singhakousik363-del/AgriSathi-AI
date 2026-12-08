@@ -21,6 +21,7 @@ from translations import TRANSLATIONS
 ROOT = Path(__file__).resolve().parent
 ASSETS = ROOT / "assets"
 UPLOADS = ROOT / "uploads"
+UPLOADS.mkdir(exist_ok=True)
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024
 ALLOWED_EXTENSIONS = {".jpg", ".jpeg", ".png"}
 
